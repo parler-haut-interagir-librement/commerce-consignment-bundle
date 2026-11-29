@@ -4,6 +4,12 @@ All notable changes to `phil/commerce-consignment-bundle` will be documented in 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.1-alpha - 2026-11-29
+
+### Fixed
+
+- Accepts `phil/commerce-logistics-bundle` 0.3 beside 0.2: the constraint `^0.2@dev` refused its current line.
+
 ## 0.1.0-alpha - 2026-11-24
 
 ### Added
