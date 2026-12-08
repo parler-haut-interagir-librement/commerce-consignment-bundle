@@ -1,8 +1,19 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/commerce-consignment-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.3-alpha - 2026-12-08
+
+### Security
+
+- Requires `phil/commerce-bundle` 0.5.5-alpha, whose payment webhook refuses a body declared too long before reading it,
+  and whose messages no longer copy a client address; earlier versions are no longer accepted.
+- Requires `phil/commerce-logistics-bundle` 0.4.0-alpha, which no longer counts the units of two returns, or two
+  receipts, taken at once twice; earlier versions are no longer accepted.
 
 ## 0.1.2-alpha - 2026-12-01
 
