@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9023743c0622c9d59faa109b1580de007105e2e32ab21531be434a8506744972 -->
+<!-- phil-dev source-sha256=2bf43b54ccc778453be1c446d954ec75e8c0aefd50848decfaba957530dc7525 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,7 +7,33 @@ Tous les changements notables de `phil/commerce-consignment-bundle` sont consign
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-16
+
+### Ajouté
+
+- `ReturnsRestocking`, le `Restocking` de `phil/commerce-returns-bundle`, inscrit avec ce bundle sous l'option
+  `returns_restocking` (active par défaut, avec un `location` facultatif) : les unités revendables d'un retour reçu
+  reviennent aux propriétaires dont le grand livre les a vendues, au prix où elles ont été vendues, puis sur la
+  tablette sous le numéro de la commande, là d'où elles sont parties ou à l'aire des retours.
+- `ConsignmentStock::takeBack()`, qui reprend ce qu'un client retourne sous une référence : les unités que le grand
+  livre a vendues sous celle-ci reviennent à leurs propriétaires, les autres — expédiées avant l'installation du grand
+  livre — seulement sur la tablette ; et `Ledger::returnable()`, les unités d'une vente pas encore retournées.
+- `SingleRestockingPass`, qui arrête le conteneur quand le `logistics_restocking` du module de retours est actif à côté
+  de `returns_restocking` : chaque unité retournée reviendrait deux fois sur la tablette.
+
+### Modifié
+
+- Exige `phil/money` 0.2, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+- Exige `phil/commerce-logistics-bundle` 0.5, la version mineure publiée le 2026-12-11, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `phil/commerce-bundle` 0.5.8-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/commerce-logistics-bundle` 0.5.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont
+  plus acceptées.
+
+## 0.1.3-alpha - 2026-12-08
 
 ### Sécurité
 
