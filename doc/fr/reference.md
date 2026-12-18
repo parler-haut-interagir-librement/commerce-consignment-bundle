@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=674dc4b4ac685edf1ea5900587410d5053ece479a070d7144a59509906c74c7c -->
+<!-- phil-dev source-sha256=4b78e708e8a1be4c573950456d40b29ae54b180e7a238f3a5d6d876b7a68f6f4 -->
 # Référence
 
 Chaque type public du paquet, avec son rôle.
@@ -13,7 +13,7 @@ Chaque type public du paquet, avec son rôle.
 | `Application\ConfiguredIssueOrder` | L'ordre de sortie de la configuration, pour tous les SKU et par SKU. |
 | `Application\ConsignorAgreements` | Les versions de l'entente de chaque consignataire, vérifiées contre le passé ; la version en vigueur à un instant. |
 | `Application\ConsignorStatements` | Émet les relevés d'une période, lus dans le grand livre ; la dernière période écoulée selon la fréquence de l'entente. |
-| `Application\ConsignorPayouts` | Écrit les versements et leurs contrepassations ; le solde d'un consignataire. |
+| `Application\ConsignorPayouts` | Écrit les versements et leurs contrepassations, corrige après coup ce qu'une vente doit ; le solde d'un consignataire. |
 | `Application\UnsoldStock` | Les unités à l'échéance ; les unités rendues à leur consignataire ; les unités achetées par la boutique. |
 | `Application\Export\StatementCsv` | Un relevé en CSV. |
 | `Application\Export\StatementView` | Un relevé en données simples pour un gabarit, et le nom du gabarit du bundle. |
@@ -27,7 +27,7 @@ Chaque type public du paquet, avec son rôle.
 | `Domain\ValueObject\Owner` | La boutique ou un consignataire. |
 | `Domain\ValueObject\ConsignmentTerms` | Une part par unité ou une commission en parties par million. |
 | `Domain\ValueObject\Receipt`, `ReceiptLine` | Marchandises reçues, ligne par ligne achetées ou consignées. |
-| `Domain\ValueObject\Sale`, `SaleLine` | Unités vendues ou retournées, par couche, avec leur marge et ce que chaque consignataire est en droit de recevoir. |
+| `Domain\ValueObject\Sale`, `SaleLine` | Unités vendues ou retournées, par couche, avec leur prix unitaire, leur marge, les conditions de leur couche et ce que chaque consignataire est en droit de recevoir. |
 | `Domain\ValueObject\Margin` | Revenu, coût ou part du consignataire, marge ou commission. |
 | `Domain\ValueObject\Movement` | Unités qu'un transfert a mises dans une couche. |
 | `Domain\ValueObject\OwnerQuantity` | Les unités d'un SKU que détient un propriétaire. |
@@ -61,8 +61,8 @@ Chaque type public du paquet, avec son rôle.
 | `Application\Contract\IssueOrderPolicy` | L'ordre de sortie d'un SKU. |
 | `Application\Contract\StockMovements` | Déplace le stock que tient un autre module. |
 | `Application\Contract\ShippedUnits` | Ce qu'une commande a expédié, par SKU et par emplacement. |
-| `Domain\Exception\ConsignmentRefused` | Une opération refusée avant que rien ne bouge. |
-| `Domain\Exception\InvalidValue` | Une valeur que le grand livre ne peut pas contenir. |
+| `Domain\Exception\ConsignmentRefused` | Une opération refusée avant que rien ne bouge ; une `Phil\Ddd\Exception\DomainError`. |
+| `Domain\Service\LedgerInput` | Vérifie un identifiant et une quantité que le grand livre garde ; lève `Phil\Ddd\Exception\InvalidValue` pour une valeur qu'il ne peut pas contenir. |
 
 ## Adaptateurs
 
@@ -79,6 +79,7 @@ Chaque type public du paquet, avec son rôle.
 | `Infrastructure\Logistics\LogisticsShippedUnits` | Les unités expédiées, lues dans ses réservations. |
 | `Infrastructure\Logistics\UnitsShippedListener` | Écrit les ventes d'une commande quand le module de logistique annonce `UnitsShipped`. |
 | `Infrastructure\Messenger\RecordShipmentHandler` | Traite `RecordShipment`. |
+| `Infrastructure\Invoicing\SaleInvoiceLines` | Les lignes de `phil/invoicing-bundle` qui facturent une vente, chacune avec son consignataire et ses conditions. |
 | `Infrastructure\Returns\ReturnsRestocking` | Le `Restocking` de `phil/commerce-returns-bundle` : un retour reçu rendu à ses propriétaires, puis sur la tablette. |
 | `Infrastructure\DependencyInjection\SingleRestockingPass` | Arrête le conteneur quand le `logistics_restocking` du module de retours remettrait un retour en stock une seconde fois. |
 

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Phil\CommerceConsignmentBundle\Tests\Unit\Domain;
 
-use Phil\CommerceConsignmentBundle\Domain\Exception\InvalidValue;
 use Phil\CommerceConsignmentBundle\Domain\Model\ConsignorStatement;
 use Phil\CommerceConsignmentBundle\Domain\Model\LedgerEntry;
 use Phil\CommerceConsignmentBundle\Domain\Model\StockLayer;
@@ -17,6 +16,7 @@ use Phil\CommerceConsignmentBundle\Domain\ValueObject\ReceiptLine;
 use Phil\CommerceConsignmentBundle\Domain\ValueObject\StatementLine;
 use Phil\CommerceConsignmentBundle\Domain\ValueObject\StatementPeriod;
 use Phil\CommerceConsignmentBundle\Tests\Unit\Support\Fixtures;
+use Phil\Ddd\Exception\InvalidValue;
 use Phil\Money\Currency;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -144,7 +144,7 @@ final class StatementTest extends TestCase
     {
         $layer = $this->layer();
 
-        $this->expectExceptionMessageIsOrContains('A statement lists units sold, returned, bought out or given back; not counted.');
+        $this->expectExceptionMessageIsOrContains('A statement lists units sold, returned, bought out or given back, and corrections; not counted.');
         ConsignorStatement::issue('ST-1', Owner::consignor(Fixtures::AUTHOR), $this->cad(), $this->period(), [StatementLine::fromEntry(LedgerEntry::movement($layer, EntryKind::Counted, -1, null, Fixtures::at(9)), $this->cad())], [], Fixtures::at(23));
     }
 

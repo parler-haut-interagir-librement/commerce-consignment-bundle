@@ -58,6 +58,7 @@ are listed when due, then **given back** to their consignor or **bought** by the
 | [Payouts](doc/payouts.md) | What was paid, the same payout twice, reversals and the balance. |
 | [Unsold units](doc/unsold-units.md) | The units due, return slips and buy-outs. |
 | [With the logistics module](doc/logistics.md) | How the stock moves, receipts against purchase orders, and how shipped orders reach the ledger. |
+| [With the invoicing module](doc/invoicing.md) | One invoice line per layer a sale took units from, with its consignor and their terms. |
 | [With the returns module](doc/returns.md) | How a received return gives the units back to their owners, where they go, and the one restocking. |
 | [Scope](doc/scope.md) | What the bundle does, and what it leaves to later versions or to the application. |
 | [Extension points](doc/extension-points.md) | The services to replace and when they are stable. |
@@ -109,6 +110,9 @@ $entityManager->flush();
 ## Requirements
 
 PHP 8.5 or later and Symfony 8.2 or later, with `phil/commerce-bundle` 0.4 and `phil/commerce-logistics-bundle` 0.1.1.
+
+The bundle also requires `phil/ddd-bundle` 0.5, the shared vocabulary of the bundles with a Domain layer, which brings
+`phil/ddd`.
 
 ## Contributing
 

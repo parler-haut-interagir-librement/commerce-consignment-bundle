@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Phil\CommerceConsignmentBundle\Domain\Exception;
 
 use DomainException;
+use Phil\Ddd\Exception\DomainError;
 use Phil\Money\Money;
 
 /**
  * An operation the ledger refuses before anything moves: more units than its owners hold, a return of units never sold.
  */
-final class ConsignmentRefused extends DomainException
+final class ConsignmentRefused extends DomainException implements DomainError
 {
     public static function shortage(string $sku, string $location, int $wanted, int $held): self
     {
@@ -100,5 +101,20 @@ final class ConsignmentRefused extends DomainException
     public static function beyondBalance(string $consignor, string $amount, string $balance): self
     {
         return new self(\sprintf('A payout of %s to %s is more than the %s the shop owes them.', $amount, $consignor, $balance));
+    }
+
+    public static function notSoldTo(string $reference, string $sku, string $consignor, string $currency): self
+    {
+        return new self(\sprintf('The sale %s owes %s nothing for %s in %s: only what a sale owes can be corrected.', $reference, $consignor, $sku, $currency));
+    }
+
+    public static function nothingToCorrect(string $reference, string $sku, string $share): self
+    {
+        return new self(\sprintf('The sale %s of %s owes %s already: a correction changes what is owed.', $reference, $sku, $share));
+    }
+
+    public static function returnInvoiced(string $reference): self
+    {
+        return new self(\sprintf('%s brings units back: a return is credited, not invoiced.', $reference));
     }
 }

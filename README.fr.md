@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=130f7fa66941d1d707a4597392352e22eb9875fb0310610389844f3153a6d4e8 -->
+<!-- phil-dev source-sha256=29ffb9b72ecd3f408b97b825e27c6bd499ee9ef3265f64c95d7467877d94ef3e -->
 # phil/commerce-consignment-bundle
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/commerce-consignment-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/commerce-consignment-bundle)
@@ -62,6 +62,7 @@ consignataire ou **achetées** par la boutique au coût convenu.
 | [Versements](doc/fr/payouts.md) | Ce qui a été payé, le même versement deux fois, les contrepassations et le solde. |
 | [Unités invendues](doc/fr/unsold-units.md) | Les unités à l'échéance, les bordereaux de retour et les rachats. |
 | [Avec le module de logistique](doc/fr/logistics.md) | Comment le stock bouge, les réceptions contre des bons de commande, et comment les commandes expédiées arrivent au grand livre. |
+| [Avec le module de facturation](doc/fr/invoicing.md) | Une ligne de facture par couche d'où une vente a pris des unités, avec son consignataire et ses conditions. |
 | [Avec le module de retours](doc/fr/returns.md) | Comment un retour reçu rend les unités à leurs propriétaires, où elles vont, et la seule remise en stock. |
 | [Portée](doc/fr/scope.md) | Ce que le bundle fait, et ce qu'il laisse aux versions futures ou à l'application. |
 | [Points d'extension](doc/fr/extension-points.md) | Les services à remplacer, et quand c'est stable. |
@@ -114,6 +115,9 @@ $entityManager->flush();
 
 PHP 8.5 ou une version plus récente et Symfony 8.2 ou une version plus récente, avec `phil/commerce-bundle` 0.4 et
 `phil/commerce-logistics-bundle` 0.1.1.
+
+Le bundle exige aussi `phil/ddd-bundle` 0.5, le vocabulaire commun des bundles qui ont une couche Domain, qui amène
+`phil/ddd`.
 
 ## Contribuer
 

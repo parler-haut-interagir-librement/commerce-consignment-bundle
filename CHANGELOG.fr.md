@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2bf43b54ccc778453be1c446d954ec75e8c0aefd50848decfaba957530dc7525 -->
+<!-- phil-dev source-sha256=f8e4230dcb1e508e37de96e9dc52c118506e78ea483924fc6911fc80f3ad3660 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,36 @@
 Tous les changements notables de `phil/commerce-consignment-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `ConsignorPayouts::correctShare()` (et `Ledger::correctShare()`) : ce qu'une vente doit à son consignataire, corrigé
+  après coup par une écriture à part, du nouveau genre `corrected`, sous la référence de la vente. Les versements et
+  les relevés déjà émis ne changent jamais ; le relevé suivant porte la différence, et un relevé émis de nouveau pour
+  sa période donne les mêmes lignes. Le retour d'une vente corrigée rend la part de la correction de ses unités.
+- `SaleInvoiceLines`, pour `phil/invoicing-bundle` 0.2.0-alpha ou plus récent (suggéré, et en conflit en deçà) : une
+  ligne de facture par couche d'où une vente a pris des unités, avec pour bénéficiaire le consignataire qui les
+  possédait et les conditions de leur couche ; les unités de la boutique n'en ont pas.
+- `ConsignmentTerms::describe()` : les conditions en mots, telles qu'une ligne de facture les reprend.
+
+### Modifié
+
+- `SaleLine` tient le prix unitaire de ses unités et les conditions de leur couche (`null` pour celles de la
+  boutique) : son constructeur les prend après la marge.
+
+- Exige `phil/ddd-bundle` 0.5 et `phil/ddd` 0.1, le vocabulaire commun des bundles qui ont une couche Domain.
+  `ConsignmentRefused` implémente `Phil\Ddd\Exception\DomainError`, et les valeurs que le grand livre refuse lèvent
+  `Phil\Ddd\Exception\InvalidValue` au lieu du `Domain\Exception\InvalidValue` propre au bundle, retiré sans alias : une
+  application qui l'attrape change son `use`. Ses vérifications d'un identifiant et d'une quantité passent à
+  `Domain\Service\LedgerInput`.
+- Les dépendances de développement prennent `phil/invoicing-bundle` 0.2 et `phil/tax` 0.1, pour les tests de
+  `SaleInvoiceLines`.
+- Exige `phil/commerce-bundle` 0.6, la version mineure qui sort avec lui, et aucune plus ancienne.
+- Exige `phil/commerce-logistics-bundle` 0.6, la version mineure qui sort avec lui, et aucune plus ancienne.
+- Les dépendances de développement prennent `phil/commerce-returns-bundle` 0.3, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
 
 ## 0.2.0-alpha - 2026-12-16
 

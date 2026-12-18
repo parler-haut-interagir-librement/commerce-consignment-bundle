@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Phil\CommerceConsignmentBundle\Domain\ValueObject;
 
-use Phil\CommerceConsignmentBundle\Domain\Exception\InvalidValue;
+use Phil\Ddd\Exception\InvalidValue;
 use Phil\Money\Money;
 
 /**
@@ -45,6 +45,16 @@ final readonly class ConsignmentTerms
         }
 
         return new self(null, $ppm);
+    }
+
+    /**
+     * The terms in words, as an invoice line repeats them: `share 15.00 CAD a unit`, `commission 300000 ppm`.
+     */
+    public function describe(): string
+    {
+        return $this->share instanceof Money
+            ? \sprintf('share %s %s a unit', $this->share->toDecimal(), $this->share->currency->code)
+            : \sprintf('commission %s ppm', $this->commissionPpm);
     }
 
     public function isShare(): bool

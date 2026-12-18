@@ -6,6 +6,35 @@ All notable changes to `phil/commerce-consignment-bundle` will be documented in 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-18
+
+### Added
+
+- `ConsignorPayouts::correctShare()` (and `Ledger::correctShare()`): what a sale owes its consignor, corrected after the
+  fact with an entry of its own, of the new kind `corrected`, under the sale's reference. The payouts and the statements
+  already issued never change; the next statement carries the difference, and a statement issued again for its period
+  lists the same lines. A return of a corrected sale gives back the correction's part of its units.
+- `SaleInvoiceLines`, for `phil/invoicing-bundle` 0.2.0-alpha or later (suggested, and in conflict below it): one
+  invoice line per layer a sale took units from, with the consignor who owned them and the terms of their layer as its
+  beneficiary; the shop's own units have none.
+- `ConsignmentTerms::describe()`: the terms in words, as an invoice line repeats them.
+
+### Changed
+
+- `SaleLine` holds the unit price of its units and the terms of their layer (`null` for the shop's own): its
+  constructor takes them after the margin.
+
+- Requires `phil/ddd-bundle` 0.5 and `phil/ddd` 0.1, the shared vocabulary of the bundles with a Domain layer.
+  `ConsignmentRefused` implements `Phil\Ddd\Exception\DomainError`, and the values the ledger refuses throw
+  `Phil\Ddd\Exception\InvalidValue` instead of the bundle's own `Domain\Exception\InvalidValue`, removed with no alias:
+  an application that catches it changes its `use`. Its checks of an identifier and of a quantity move to
+  `Domain\Service\LedgerInput`.
+- The development requirements take `phil/invoicing-bundle` 0.2 and `phil/tax` 0.1, for the tests of `SaleInvoiceLines`.
+- Requires `phil/commerce-bundle` 0.6, the minor version released with it, and no earlier one.
+- Requires `phil/commerce-logistics-bundle` 0.6, the minor version released with it, and no earlier one.
+- The development requirements take `phil/commerce-returns-bundle` 0.3, the minor version released with it, and no
+  earlier one.
+
 ## 0.2.0-alpha - 2026-12-16
 
 ### Added

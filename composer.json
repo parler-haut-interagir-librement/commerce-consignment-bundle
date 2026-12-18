@@ -26,8 +26,10 @@
         "ext-mbstring": "*",
         "doctrine/dbal": "^4.5",
         "doctrine/orm": "^3.7",
-        "phil/commerce-bundle": "^0.5.8@dev",
-        "phil/commerce-logistics-bundle": "^0.5.1@dev",
+        "phil/commerce-bundle": "^0.6@dev",
+        "phil/commerce-logistics-bundle": "^0.6@dev",
+        "phil/ddd": "^0.1@dev",
+        "phil/ddd-bundle": "^0.5@dev",
         "phil/money": "^0.2@dev",
         "psr/clock": "^1.0",
         "symfony/config": "^8.2",
@@ -38,7 +40,9 @@
         "doctrine/doctrine-bundle": "^3.3",
         "doctrine/event-manager": "^2.0",
         "doctrine/persistence": "^4.1",
-        "phil/commerce-returns-bundle": "^0.2@dev",
+        "phil/commerce-returns-bundle": "^0.3@dev",
+        "phil/invoicing-bundle": "^0.2@dev",
+        "phil/tax": "^0.1@dev",
         "phpunit/phpunit": "^13.4",
         "psr/log": "^3.0",
         "symfony/clock": "^8.2",
@@ -48,9 +52,13 @@
         "symfony/messenger": "^8.2",
         "twig/twig": "^3.31.1"
     },
+    "conflict": {
+        "phil/invoicing-bundle": "<0.2"
+    },
     "suggest": {
         "doctrine/doctrine-bundle": "For the ledger's tables: the layers of stock and their entries",
         "phil/commerce-returns-bundle": "To put the resellable units of a received return back with their owners in the ledger",
+        "phil/invoicing-bundle": "To bill a sale with the consignor and the terms of each of its lines",
         "symfony/messenger": "To write what an order shipped in a worker, from its number",
         "twig/twig": "For the statement's template, which an application overrides"
     },
@@ -75,7 +83,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     }
 }
