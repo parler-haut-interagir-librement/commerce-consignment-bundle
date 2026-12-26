@@ -6,6 +6,33 @@ All notable changes to `phil/commerce-consignment-bundle` will be documented in 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-26
+
+### Changed
+
+- **Break.** Two tables are added, `phil_commerce_consignment_payout_lock` and `phil_commerce_consignment_receipt`:
+  write their migration, and fill the second from the ledger's entries, as
+  [Upgrading from 0.3](doc/installation.md#upgrading-from-03) shows.
+- **Break.** A receipt is written once at a location: a second one of the same reference is refused with
+  `ConsignmentRefused`. An application that receives several deliveries under one reference gives each a key, the new
+  last argument of `Receipt::of()`.
+- **Break.** The port `LedgerRepository` gains `hasReceipt()` and `addReceipt()`, and `ConsignorRepository` gains
+  `lockPayouts()`. An application with its own adapter keeps the key of a receipt unique at its location, and refuses
+  the second commit of two that took the lock of the same consignor and currency.
+- Accepts `phil/commerce-bundle` 0.7, the minor version its main branch opens, as well as 0.6.
+- The development requirements take `phil/commerce-returns-bundle` 0.5, the minor version its main branch opens, and no
+  earlier one.
+
+### Security
+
+- Two payouts to one consignor written at once no longer pass the balance together: each read the balance before the
+  other was written, and only the same key was refused. The second flush now throws `OptimisticLockException`, or
+  `UniqueConstraintViolationException` for the first payout to that consignor; try again with a new entity manager.
+- A receipt sent twice no longer opens its layers again nor adds its units to stock a second time, even from two
+  requests at once.
+- A CSV cell that starts with one of the signs `=`, `+`, `-` and `@` in full width, which some spreadsheets read as
+  the ASCII ones, is written after an apostrophe too: it could run as a formula.
+
 ## 0.3.1-alpha - 2026-12-22
 
 ### Changed
