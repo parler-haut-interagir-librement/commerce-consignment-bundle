@@ -6,6 +6,26 @@ All notable changes to `phil/commerce-consignment-bundle` will be documented in 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.0-alpha - 2026-12-29
+
+### Security
+
+- Requires `phil/commerce-bundle` 0.8, and no longer accepts the versions before it, where MySQL and MariaDB took two
+  orders whose numbers differ by case for one. Run its migration on MySQL and MariaDB.
+- Refuses `phil/commerce-returns-bundle` before 0.6: on MySQL and MariaDB, the returns of the order `A-1` were counted
+  against the order `a-1`. Run its migration on MySQL and MariaDB.
+- Requires `phil/commerce-logistics-bundle` 0.7, and no longer accepts the versions before it, where, on MySQL and
+  MariaDB, the reservations and shipments of the order `A-1` were taken for those of `a-1`. Run its migration on MySQL
+  and MariaDB.
+
+### Changed
+
+- **Break.** A consignor's share, and the margin of a sale `ShippedOrders` writes, are computed on the price paid for
+  the line, its options, promotions and discounts included, before added tax: they were computed on the unit price
+  before them. Sales already written keep their amounts. Pay what is owed first when the former share was promised.
+- Accepts `phil/ddd-bundle` 0.6, the minor version its main branch opens, as well as 0.5.
+- Tested with `phil/invoicing-bundle` 0.3; the bridge still works with 0.2.
+
 ## 0.4.0-alpha - 2026-12-26
 
 ### Changed

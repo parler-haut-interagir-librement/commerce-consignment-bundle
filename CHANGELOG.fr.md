@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=be12ede3a8c7b6b5021699915802156694b94609fe23eb334555ebd6c6522e34 -->
+<!-- phil-dev source-sha256=1b9cc48f75a1f089d031dbd02ecf7451f8075f3e2765f7573e567d8bf1330fee -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/commerce-consignment-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-29
+
+### Sécurité
+
+- Demande `phil/commerce-bundle` 0.8, et n'accepte plus les versions antérieures, où MySQL et MariaDB prenaient l'une pour
+  l'autre deux commandes dont les numéros diffèrent par la casse. Exécutez sa migration sur MySQL et MariaDB.
+- Refuse `phil/commerce-returns-bundle` avant la 0.6 : sur MySQL et MariaDB, les retours de la commande `A-1`
+  comptaient contre la commande `a-1`. Exécutez sa migration sur MySQL et MariaDB.
+- Demande `phil/commerce-logistics-bundle` 0.7, et n'accepte plus les versions antérieures, où, sur MySQL et MariaDB,
+  les réservations et les envois de la commande `A-1` étaient pris pour ceux de `a-1`. Exécutez sa migration sur MySQL
+  et MariaDB.
+
+### Modifié
+
+- **Rupture.** La part d'un déposant, et la marge d'une vente qu'écrit `ShippedOrders`, se calculent sur le prix payé de
+  la ligne, options, promotions et rabais compris, avant la taxe ajoutée : elles se calculaient sur le prix unitaire
+  d'avant. Les ventes déjà écrites gardent leurs montants. Payez d'abord ce qui est dû si l'ancienne part a été promise.
+- Accepte `phil/ddd-bundle` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.
+- Testé avec `phil/invoicing-bundle` 0.3 ; le pont fonctionne toujours avec la 0.2.
 
 ## 0.4.0-alpha - 2026-12-26
 
