@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1b9cc48f75a1f089d031dbd02ecf7451f8075f3e2765f7573e567d8bf1330fee -->
+<!-- phil-dev source-sha256=0a9edcf65b88b876aa38a39db076a6de68898aac79cc0a6177830c5674a49361 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,16 @@
 Tous les changements notables de `phil/commerce-consignment-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.1-alpha - 2027-01-01
+
+### Modifié
+
+- Accepte `phil/ddd-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.5 et 0.6.
+- Accepte `phil/commerce-bundle` 0.9, la version mineure qu'ouvre sa branche principale, ainsi que 0.8.
+- Les dépendances de développement prennent `phil/commerce-returns-bundle` 0.7, sa dernière version de sécurité, et
+  aucune antérieure.
+- Refuse `phil/commerce-returns-bundle` avant la 0.7, sa dernière version de sécurité, quand il est installé.
 
 ## 0.5.0-alpha - 2026-12-29
 
